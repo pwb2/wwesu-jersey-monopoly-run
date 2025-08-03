@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    const TAG_CONFIG = [
+      {id:"6FAD",set:"Blue",color:"blue",name:"Steam Clock",challenge:"Create a 30 second timelapse/montage of your journey to the next property.",value:"150",mapNumber:"1",hasResponse:true},
+{id:"3F63",set:"Blue",color:"blue",name:"BBC Radio Jersey",challenge:"Film a 20 second TV advert for Summer Camp 2025.",value:"250",mapNumber:"13",hasResponse:true},
+{id:"F46D",set:"Blue",color:"blue",name:"The Old Forge",challenge:"Create the most interesting sculpture using natural materials and take a team photo with it.",value:"100",mapNumber:"6",hasResponse:true},
+{id:"B501",set:"Blue",color:"blue",name:"Jersey Bowl",challenge:"Take a team photo with the best statue you see on your travels today.",value:"60",mapNumber:"3",hasResponse:true},
+{id:"891F",set:"Green",color:"green",name:"Jersey Opera House",challenge:"Write a Haiku about a leader of your choice (add a screenshot/photo).",value:"100",mapNumber:"11",hasResponse:true},
+{id:"11AE",set:"Green",color:"green",name:"Trinity Parish Church",challenge:"Write an obituary for one of the Camp Cluedo deaths that has already happened (record a eulogy or add a screenshot/photo)",value:"150",mapNumber:"7",hasResponse:true},
+{id:"EB79",set:"Green",color:"Green",name:"Creative College",challenge:"Create an interpretation of the WWESU logo - the more creative the better",value:"60",mapNumber:"4",hasResponse:true},
+{id:"620A",set:"Orange",color:"orange",name:"Peoples Park Playground",challenge:"Meet a local and get a recommendation for the best view in St. Helier. Take a photo of the view.",value:"100",mapNumber:"12",hasResponse:true},
+{id:"2CEB",set:"Orange",color:"orange",name:"Jersey Cows",challenge:"Using the statues, film a wartime infomercial/PSA titled 'How to milk a Jersey Cow'.",value:"250",mapNumber:"10",hasResponse:true},
+{id:"44AD",set:"Orange",color:"orange",name:"The Blind Pig",challenge:"Aquire the most ridiculous souvenir for under £1 (evidence of price required, present both at end) ",value:"150",mapNumber:"15",hasResponse:false},
+{id:"88E1",set:"Orange",color:"orange",name:"ATC HQ",challenge:"Take a team photo with a non-WWESU Scout on your travels",value:"100",mapNumber:"17",hasResponse:true},
+{id:"99D0",set:"Yellow",color:"yellow",name:"Golden Jubille Needle",challenge:"Video your delivery of a morse code message for the leaders. (hint: why are there 26 benches along the harbour?",value:"250",mapNumber:"9",hasResponse:true},
+{id:"B03D",set:"Yellow",color:"yellow",name:"Acorn Nursery School",challenge:"Meet a local on your travels and find out 3 interesting facts about Jersey (write them and add a screenshot/photo)",value:"100",mapNumber:"16",hasResponse:true},
+{id:"D748",set:"Yellow",color:"yellow",name:"Jersey Village Vets",challenge:"Take a team photo with a live animal",value:"80",mapNumber:"2",hasResponse:true},
+{id:"JAIL",set:"Chance",color:"wheat",name:"Jail",challenge:"Go directly to Jail. A fine will be applied to your score and your team will be taken to Jail. Roll a 6 to evade capture. Take a video of your capture/escape.",value:"-200",mapNumber:"A",hasResponse:true},
+{id:"ITAX",set:"Chance",color:"wheat",name:"Income Tax",challenge:"Make your best bribe offer to the driver (e.g breakfast in bed)",value:"-150",mapNumber:"B",hasResponse:false},
+{id:"HARI",set:"Chance",color:"wheat",name:"Hari-bonus",challenge:"You've found a treasure trove of Haribo - Enjoy!",value:"0",mapNumber:"C",hasResponse:false},
+{id:"MASC",set:"Chance",color:"wheat",name:"Mas-coat",challenge:"Your mascot has won an accessory. Keep it on for the remainder of the game",value:"0",mapNumber:"D",hasResponse:false},
+{id:"POCK",set:"Chance",color:"wheat",name:"Pocket Litter",challenge:"You check your pockets and find something unexpected - keep it with you at all times and include it in future team photos.",value:"0",mapNumber:"E",hasResponse:false},
+{id:"TAXI",set:"Chance",color:"wheat",name:"Full Steam Ahead",challenge:"Oh no! Your train has broken down (damnit James!). Claim a taxi ride to a destination of your choice.",value:"0",mapNumber:"F",hasResponse:false},
+{id:"KNOT",set:"Chance",color:"wheat",name:"Tie the Knot",challenge:"Ross wants some help pioneering. Present him your best knot (bring your tied knot at the end of the game)",value:"30",mapNumber:"G",hasResponse:false},
+{id:"GUTT",set:"Chance",color:"wheat",name:"Crunch!",challenge:"Oh no! Ellie clips the guttering as you leave camp. Spend £100 on a repair.",value:"-100",mapNumber:"H",hasResponse:false},
+{id:"PTEN",set:"Chance",color:"wheat",name:"Tent Inspection",challenge:"Surprise tent inspection! Carina is impressed! You are awarded £25.",value:"25",mapNumber:"I",hasResponse:false},
+{id:"FTEN",set:"Chance",color:"wheat",name:"Tent Inspection",challenge:"Surprise tent inspection! Tough luck, Nick has spotted an unfolded T-shirt. £25 fine.",value:"-25",mapNumber:"J",hasResponse:false},
+{id:"MORR",set:"Chance",color:"wheat",name:"We forgot about the veggies",challenge:"Dan has taken you to Morrisons for a quick top up shop. You claim £125 in expenses.",value:"125",mapNumber:"K",hasResponse:false},
+{id:"IMML",set:"Chance",color:"wheat",name:"I'm an ML",challenge:"John is sad because he's got no mountains. Spend £50 to send him out climbing.",value:"-50",mapNumber:"L",hasResponse:false},
+{id:"BLIS",set:"Chance",color:"wheat",name:"Yomper",challenge:"Joe leads your team to victory on an 80km hike. Clam a £50 prize!",value:"50",mapNumber:"M",hasResponse:false},
+{id:"LAPT",set:"Chance",color:"wheat",name:"Low Battery",challenge:"Bradford's laptop has died. Make up and complete your own challenge",value:"30",mapNumber:"N",hasResponse:true},
+{id:"2175",set:"Free Parking",color:"black",name:"Les Platons Car Park",challenge:"Congrats! A randomised bonus will be applied to your score",value:"??",mapNumber:"5",hasResponse:false},
+{id:"32B2",set:"GO",color:"red",name:"Camp ",challenge:"Take a team photo and upload it to prove you know what to do. Use the share button to update the leaders.",value:"200",mapNumber:"21",hasResponse:true},
+{id:"459C",set:"Station",color:"black",name:"Little Train",challenge:"Take a team photo with Le Petit Train",value:"80",mapNumber:"19",hasResponse:true},
+{id:"E48C",set:"Station",color:"black",name:"Jersey Airport",challenge:"Is it a bird, is it a plane? Take a team photo with the theme of 'Sky'",value:"100",mapNumber:"20",hasResponse:true},
+{id:"5597",set:"Station",color:"black",name:"Liberty Bus Station",challenge:"Take a team photo riding the highest numbered bus route you can find",value:"100",mapNumber:"14",hasResponse:true},
+{id:"16E1",set:"Utility",color:"purple",name:"Val de la Mare Resivior",challenge:"Take a team photo. (James reminds you to have a drink of water)",value:"100",mapNumber:"22",hasResponse:true},
+{id:"50D4",set:"Utility",color:"purple",name:"Jersey Electricity HQ",challenge:"Take a team photo. Re-energise yourselves with a snack.",value:"100",mapNumber:"18",hasResponse:true},
+      {id: "ANCE", randomiser: ["JAIL", "ITAX", "HARI", "MASC", "TAXI", "GUTT", "MORR", "IMML"]},
+      {id: "JOHN", randomiser: ["ITAX", "HARI", "MASC", "POCK","KNOT", "PTEN", "FTEN", "BLIS"]}
+  ]
+  </script>
+  <meta charset="UTF-8">
+  <title>WWESU Monopoly Run - Jersey 2025</title>
+  <style>
+    :root {
+      --brand-primary: #003982;
+      --brand-accent: #e35d38;
+      --brand-bg: #fff;
+      --brand-bg-gradient: linear-gradient(135deg, #003982 0%, #e35d38 100%);
+      --brand-text: #003982;
+      --brand-accent-text: #e35d38;
+      --brand-border: #003982;
+      --brand-border-light: #e0e7ff;
+      --brand-error: #e35d38;
+      --brand-error-bg: #fff0ee;
+      --brand-error-border: #ffcfc2;
+      --brand-success-bg: #e6f2ff;
+      --brand-success-border: #003982;
+      --brand-success-text: #003982;
+      --brand-warning-bg: #fff8e1;
+      --brand-warning-border: #ffe5b4;
+      --brand-warning-text: #e35d38;
+
+      --container-width: min(800px, 90vw);
+      --border-radius: 10px;
+      --border-radius-sm: 7px;
+      --border-radius-xs: 6px;
+      font-size: 2rem;
+    }
+
+    html {
+      /* All theme variables set in :root */
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--brand-bg-gradient);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      color: var(--brand-text);
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 2.5rem;
+      color: var(--brand-bg);
+      letter-spacing: 2px;
+    }
+
+    h2 {
+      margin-top: -1rem;
+      color: var(--brand-bg);
+    }
+
+    #scan-instructions {
+      background: var(--brand-warning-bg);
+      border: 1px solid var(--brand-warning-border);
+      color: var(--brand-warning-text);
+      padding: 1rem 2rem;
+      margin: 2rem auto 1rem auto;
+      border-radius: var(--border-radius);
+      max-width: var(--container-width);
+      text-align: center;
+      font-size: 1.2rem;
+    }
+
+    #scan-result {
+      background: var(--brand-success-bg);
+      border: 1px solid var(--brand-success-border);
+      color: var(--brand-success-text);
+      padding: 1.2rem 2rem;
+      margin: 1rem auto;
+      border-radius: var(--border-radius);
+      max-width: var(--container-width);
+      font-size: 1.1rem;
+      box-shadow: 0 2px 8px rgba(60, 60, 60, 0.04);
+    }
+
+    #previous-scans {
+      background: var(--brand-bg);
+      border: 1px solid var(--brand-border-light);
+      border-radius: var(--border-radius);
+      max-width: var(--container-width);
+      margin: 1rem auto;
+      padding: 1.5rem 1rem;
+      box-shadow: 0 2px 12px rgba(60, 60, 60, 0.07);
+    }
+
+    #previous-scans h2 {
+      margin-top: 0;
+      color: var(--brand-primary);
+      font-size: 1.5rem;
+      border-bottom: 1px solid var(--brand-border-light);
+      padding-bottom: 0.5rem;
+    }
+
+    #scan-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    #scan-list li {
+      background: var(--brand-bg);
+      border: 1px solid var(--brand-border-light);
+      border-radius: var(--border-radius-sm);
+      margin-bottom: 1rem;
+      padding: 1rem 0 ;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      position: relative;
+    }
+
+    #scan-list li button {
+      align-self: flex-end;
+      background: var(--brand-error);
+      color: #fff;
+      border: none;
+      border-radius: var(--border-radius-xs);
+      padding: 0.3rem 0.8rem;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+      margin-top: 0.3rem;
+    }
+
+    #scan-list li button:hover {
+      background: var(--brand-primary);
+    }
+
+    .previous-name {
+      color: var(--brand-primary);
+      font-weight: bold;
+    }
+
+    .previous-challenge {
+      color: var(--brand-accent-text);
+    }
+
+    input[type="file"] {
+      margin-top: 0.5rem;
+      font-size: 1rem;
+    }
+
+    img, video {
+      display: block;
+      margin-top: 0.5rem;
+      border-radius: var(--border-radius-xs);
+      box-shadow: 0 1px 6px rgba(60, 60, 60, 0.08);
+      width: 100%;
+    }
+
+    #errors > * {
+      background: var(--brand-error-bg);
+      color: var(--brand-error);
+      border: 1px solid var(--brand-error-border);
+      border-radius: var(--border-radius-sm);
+      padding: 1rem 2rem;
+      font-weight: bold;
+      max-width: var(--container-width);
+      margin : 1rem auto;
+    }
+
+    .badge {
+      border-radius: 4px;
+      padding: .125rem .25rem;
+      margin-right: .5rem;
+      color: white;
+    }
+
+    .editForm button,input {
+      padding: 0.25rem;
+      font-size: 1.1rem;
+      border-radius: 0.25rem;
+      border:none;
+    }
+  </style>
+</head>
+<body>
+  <h1>WWESU Monopoly Run</h1><h2 style="text-align:center;">Jersey 2025</h2>
+
+  <details style="margin: 1rem">
+    <summary style="color: white">
+      Click for information
+    </summary>
+    <img src="./monopoly_map.png">
+    <img src="./properties_2.png">
+  </details>
+
+  <div style="text-align:center; margin: 1rem auto;">
+    <button id="share-btn" style="font-size:1.1rem; padding:0.5rem 1.2rem; color:var(--brand-primary); background:white; border:none; border-radius:var(--border-radius-sm); cursor:pointer;">
+      Share Progress
+    </button>
+    <button id="roll-dice-btn" style="font-size:1.1rem; padding:0.5rem 1.2rem; color:var(--brand-primary); background:white; border:none; border-radius:var(--border-radius-sm); cursor:pointer; position:relative;">
+      <span id="dice-result" style="display:inline-block; font-size: 1.1rem; vertical-align:text-top; max-height: 36px">  Roll Dice</span>
+    </button>
+    <script>
+      const diceBtn = document.getElementById("roll-dice-btn");
+      const diceResult = document.getElementById("dice-result");
+      let diceRolled = false;
+
+      function animateDice(finalValue) {
+        let i = 0;
+        const maxFrames = 24;
+        function frame() {
+          if (i < maxFrames) {
+            diceResult.innerText = Math.floor(Math.random() * 6) + 1;
+            diceResult.style.transform = `scale(${1 + Math.sin(i/3)/6}) rotate(${i*15}deg)`;
+            diceResult.style.transition = "transform 0.1s";
+            i++;
+            setTimeout(frame, 40 + i*2);
+          } else {
+            diceResult.innerText = finalValue;
+            diceResult.style.transform = "scale(1)";
+          }
+        }
+        frame();
+      }
+
+      if (diceRolled) {
+        diceBtn.disabled = true;
+        diceBtn.innerText = "Dice Rolled";
+        diceResult.innerText = diceRolled;
+      }
+
+      diceBtn.onclick = () => {
+        if (diceRolled) return;
+        diceBtn.disabled = true;
+        // diceBtn.innerText = "Dice Rolled";
+        const value = Math.floor(Math.random() * 6) + 1;
+        diceRolled = true
+        animateDice(value);
+      };
+    </script>
+  </div>
+  <script>
+    document.getElementById("share-btn").onclick = async () => {
+      // Get current time
+      const now = new Date();
+      const timeStr = now.toLocaleString();
+
+      // Get team name
+      const teamName = localStorage.getItem(lsKey + "/teamName") || "My Team Name";
+
+      // Get scanned IDs
+      const scans = JSON.parse(localStorage.getItem(lsKey)) || [];
+      const scannedIds = scans.map(s => TAG_CONFIG.find(tag => tag.id === s.tagId)?.mapNumber || "?").sort().join(", ");
+
+      // Try to get location
+      let locationStr = "unknown location";
+      let mapsUrl = "";
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(pos => {
+          const lat = pos.coords.latitude;
+          const lon = pos.coords.longitude;
+          locationStr = `https://maps.google.com/?q=${lat},${lon}`;
+          mapsUrl = locationStr;
+          shareNow();
+        }, () => {
+          shareNow();
+        });
+      } else {
+        shareNow();
+      }
+
+      function shareNow() {
+        const text = `At ${timeStr} team ${teamName} are at ${mapsUrl || locationStr} and have scanned ${scannedIds.length ? scannedIds : "no tags"}!`;
+        if (navigator.share) {
+          navigator.share({ text });
+        } else {
+          prompt("Copy and share your progress:", text);
+        }
+      }
+    };
+  </script>
+
+  <div style="text-align:center; margin-top:1rem;" class="editForm">
+    <h2 id="team-name" style="display:inline;"></h2>
+    <button id="edit-team-name-btn" style="margin-left:1rem;">Edit</button>
+    <span id="edit-team-name-form" style="display:none;">
+      <input type="text" id="team-name-input" style="font-size:1rem;"/>
+      <button id="confirm-team-name-btn">Confirm</button>
+    </span>
+  </div>
+
+
+  <div id="errors">
+    <div id="invalid-code" style="display: none">That didn't work - try again.</div>
+    <div id="already-scanned" style="display: none;">You've already scanned <span id="already-scan-name"></span>!</div>
+  </div>
+
+  <div id="scan-result" style="display: none">
+    You scanned <span id="scan-name"></span> at <span id="scan-time"></span>
+    Complete this challenge:
+    <span id="challenge-text"></span>
+  </div>
+
+<div id="previous-scans" style="display: none">
+    <h2>Challenges <span style="float:right;font-size: 1.1rem;color:var(--brand-border)"><span id="media-count"></span>/<span id="scan-count"></span></span></h2>
+    <ul id="scan-list">
+      <!-- Previous scans will be populated here -->
+    </ul>
+</div>
+
+
+  <script>
+    const lsKey = "jersey2025:v0"
+
+    const showEl = (id, display = 'block') => {
+      document.getElementById(id).style.display = display;
+    }
+    
+    const writeScanToLocalStorage = (scan) => {
+      const existingScans = JSON.parse(localStorage.getItem(lsKey)) || [];
+      const newScans = [...existingScans, scan];
+      localStorage.setItem(lsKey, JSON.stringify(newScans));
+    }
+
+    const deleteScanFromLocalStorage = (tagId, at) => {
+      const existingScans = JSON.parse(localStorage.getItem(lsKey)) || [];
+      if(existingScans.some(scan => scan.tagId === tagId && scan.at === at && scan.media)) {
+        // If preset, delete the media first
+        const idx = existingScans.findIndex(scan => scan.tagId === tagId && scan.at === at)
+        delete existingScans[idx].media
+          localStorage.setItem(lsKey, JSON.stringify(existingScans))
+      } else {        
+        // Otherwise delete the scan itself
+        localStorage.setItem(lsKey, JSON.stringify(existingScans.filter(scan => scan.tagId !== tagId || scan.at !== at)));
+      }
+    }
+
+    const addMediaToScan = (tagId, at, mediaValue) => {
+      const existingScans = JSON.parse(localStorage.getItem(lsKey)) || [];
+      const newScans = existingScans.map(scan => {
+        if (scan.tagId === tagId && scan.at === at) {
+          return { ...scan, media: mediaValue };
+        }
+        return scan;
+      });
+      localStorage.setItem(lsKey, JSON.stringify(newScans));
+    }
+
+    const handleURL = (url) => {
+      const urlObj = new URL(url);
+      const params = urlObj.searchParams;
+
+      if (params.has("danger") && params.get("danger") === "reset") {
+        localStorage.removeItem(lsKey);
+        urlObj.searchParams.delete("danger");
+        showPreviousScans();
+        window.history.replaceState({path: urlObj.toString()}, '', urlObj.toString());
+        return;
+      }
+   
+      let tagId = params.get("tag")?.match(/..:(..):(..):..:..:..:../)?.slice(1)?.join("");
+      // When a user goes to the page with a ?tag= the param should be removed and the url with the param should NOT show in history
+      urlObj.searchParams.delete("tag");
+      window.history.replaceState({path: urlObj.toString()}, '', urlObj.toString());
+
+      if(!tagId) return
+
+      console.log(tagId)
+      console.log(TAG_CONFIG.map(c => [c.id, c.id === tagId]))
+      const at = new Date();
+
+      console.log({bool: TAG_CONFIG.every(c => c.id !== tagId), list: JSON.parse(localStorage.getItem(lsKey)), tagId})
+      const scannedTagIds = (JSON.parse(localStorage.getItem(lsKey)) || []).map(c => c.tagId)
+
+      if ('randomiser' in TAG_CONFIG.find(c => c.id === tagId)) {
+        const randomTagIds = TAG_CONFIG.find(c => c.id === tagId).randomiser.filter(choiceId => !scannedTagIds.includes(choiceId))
+        tagId = randomTagIds[Math.floor(Math.random() * randomTagIds.length)]
+        console.log("chosen", tagId)
+      }
+
+      if(TAG_CONFIG.every(c => c.id !== tagId))
+        showEl("invalid-code")
+      else if(scannedTagIds.includes(tagId)) {
+        console.log("already scanned")
+        // showEl("scan-instructions", "none")
+        showEl("already-scanned")
+        document.getElementById("already-scan-name").innerText = TAG_CONFIG.find(c => c.id === tagId).name
+      } else {
+        writeScanToLocalStorage({
+          tagId,
+          at: at.toISOString()
+        })
+        showPreviousScans();
+
+        const scannedTag = TAG_CONFIG.find(c => c.id === tagId)
+        console.log({scannedTag })
+        showEl("scan-result")
+        // showEl("scan-instructions", "none")
+        document.getElementById("scan-name").innerText = scannedTag.name
+        document.getElementById("scan-time").innerText = at.toLocaleDateString();
+        document.getElementById("challenge-text").innerText = scannedTag.challenge
+      }
+
+    }
+
+    const getMediaFromIndexedDB = (mediaKey) => {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open("jersey2025", 2);
+        request.onupgradeneeded = (event) => {
+          const db = event.target.result;
+          if (!db.objectStoreNames.contains("media")) {
+            db.createObjectStore("media");
+          }
+        };
+        request.onsuccess = (event) => {
+          const db = event.target.result;
+          if (!db.objectStoreNames.contains("media")) {
+            // If the object store is still missing, close and reopen to trigger upgrade
+            db.close();
+            const upgradeRequest = indexedDB.open("jersey2025", 2);
+            upgradeRequest.onupgradeneeded = (event) => {
+              const db2 = event.target.result;
+              if (!db2.objectStoreNames.contains("media")) {
+                db2.createObjectStore("media");
+              }
+            };
+            upgradeRequest.onsuccess = (event) => {
+              const db2 = event.target.result;
+              const transaction = db2.transaction("media", "readonly");
+              const store = transaction.objectStore("media");
+              const getRequest = store.get(mediaKey);
+              getRequest.onsuccess = () => resolve(getRequest.result);
+              getRequest.onerror = () => reject(getRequest.error);
+            };
+            upgradeRequest.onerror = () => reject(upgradeRequest.error);
+            return;
+          }
+          const transaction = db.transaction("media", "readonly");
+          const store = transaction.objectStore("media");
+          const getRequest = store.get(mediaKey);
+          getRequest.onsuccess = () => resolve(getRequest.result);
+          getRequest.onerror = () => reject(getRequest.error);
+        };
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    const saveMediaToIndexedDB = (mediaKey, file) => {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open("jersey2025", 2);
+        request.onupgradeneeded = (event) => {
+          const db = event.target.result;
+          if (!db.objectStoreNames.contains("media")) {
+            db.createObjectStore("media");
+          }
+        };
+        request.onsuccess = (event) => {
+          const db = event.target.result;
+          const transaction = db.transaction("media", "readwrite");
+          const store = transaction.objectStore("media");
+          const putRequest = store.put(file, mediaKey);
+          putRequest.onsuccess = () => resolve();
+          putRequest.onerror = () => reject(putRequest.error);
+        };
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    const showPreviousScans = () => {
+      const scans = (JSON.parse(localStorage.getItem(lsKey)) || []).reverse();
+      
+      showEl("previous-scans")
+      const scanList = document.getElementById("scan-list");
+      scanList.innerHTML = ""; // Clear existing list
+
+      document.getElementById("scan-count").innerText = `${scans.length} found`
+      document.getElementById("media-count").innerText = `${scans.filter(s => s.media).length} completed`
+
+      if(scans.length === 0) return;
+
+      scans.forEach(scan => {
+        const li = document.createElement("li");
+        const div = document.createElement("div");
+        const span = document.createElement("span");
+        const dateObj = new Date(scan.at);
+        const day = dateObj.getDate();
+        const month = dateObj.toLocaleString('en-GB', { month: 'long' });
+        span.innerText = `ID: ${scan.tagId} on ${day} ${month} at ${dateObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+        div.style.display = "flex";
+        div.style.justifyContent = "space-between";
+        div.style.alignItems = "center";
+        div.appendChild(span);
+        const deleteButton = document.createElement("button");
+        deleteButton.innerText = scan.media ? "Remove Media" : "Delete scan";
+        deleteButton.onclick = () => {
+          deleteScanFromLocalStorage(scan.tagId, scan.at);
+          showPreviousScans(); // Refresh the list
+        };
+        deleteButton.style.marginLeft = ".5rem";
+        deleteButton.style.marginTop = "0";
+        if(scan.media)
+          div.appendChild(deleteButton);
+      
+        li.appendChild(div);
+
+        const tag = TAG_CONFIG.find(c => c.id === scan.tagId);
+        if (tag) {
+          const infoDiv = document.createElement("div");
+          const valueEl = tag.value ? `<span class="badge" style="background: grey">£${tag.value}</span>` : "";
+          infoDiv.innerHTML = `<span class="badge" style="background: black">#${tag.mapNumber}</span><span class="badge" style="background: ${tag.color} ">${tag.set}</span>${valueEl}<strong class="previous-name">${tag.name}</strong>: <br/> <br/> <span class="previous-challenge">${tag.challenge}</span>`;
+          li.appendChild(infoDiv);
+        }
+
+        // render media if available (check if image or video), otherwise show button to add media
+        if (scan.media) {
+          // Fetch the file from IndexedDB and render it
+          const mediaElement = document.createElement("div");
+          mediaElement.innerText = "Loading media...";
+          li.appendChild(mediaElement);
+
+          getMediaFromIndexedDB(scan.media).then(file => {
+            if (file) {
+              const url = URL.createObjectURL(file);
+              let el;
+              if (file.type.startsWith("image/")) {
+          el = document.createElement("img");
+              } else if (file.type.startsWith("video/")) {
+          el = document.createElement("video");
+          el.controls = true;
+              }
+              if (el) {
+          el.src = url;
+          mediaElement.innerText = "";
+          mediaElement.appendChild(el);
+              } else {
+          mediaElement.innerText = "Unsupported media type";
+              }
+            } else {
+              mediaElement.innerText = "Media not found";
+            }
+          });
+        } else if (tag.hasResponse) {
+            const mediaInput = document.createElement("input");
+            mediaInput.type = "file";
+            mediaInput.accept = "image/*,video/*";
+            mediaInput.onchange = (event) => {
+            const file = event.target.files[0];
+            if (file) {
+              const mediaKey = crypto.getRandomValues(new Uint8Array(8))
+              .reduce((str, b) => str + b.toString(16).padStart(2, "0"), "");
+              saveMediaToIndexedDB(mediaKey, file).then(() => {
+              addMediaToScan(scan.tagId, scan.at, mediaKey);
+              showPreviousScans(); // Refresh the list
+              });
+            }
+            };
+            li.appendChild(mediaInput);
+        }
+
+        scanList.appendChild(li);
+      });
+    }
+
+    const registerSW = async () => {
+      if('serviceWorker' in navigator) {
+        await navigator.serviceWorker.register('/sw.js', {
+          scope: './index.html'
+        })
+      }
+    }
+
+    showPreviousScans();
+    handleURL(window.location.href)
+    registerSW().catch(console.error);
+
+
+      const teamNameKey = lsKey + "/teamName";
+    const teamNameEl = document.getElementById("team-name");
+    const editBtn = document.getElementById("edit-team-name-btn");
+    const editForm = document.getElementById("edit-team-name-form");
+    const inputEl = document.getElementById("team-name-input");
+    const confirmBtn = document.getElementById("confirm-team-name-btn");
+
+    function showTeamName() {
+      const name = localStorage.getItem(teamNameKey) || "My Team Name";
+      teamNameEl.innerText = name;
+    }
+    showTeamName();
+
+    editBtn.onclick = () => {
+      editForm.style.display = "inline";
+      inputEl.value = localStorage.getItem(teamNameKey) || "";
+      editBtn.style.display = "none";
+      teamNameEl.innerText = "";
+    };
+
+    confirmBtn.onclick = () => {
+      localStorage.setItem(teamNameKey, inputEl.value || "Your Team");
+      showTeamName();
+      editForm.style.display = "none";
+      editBtn.style.display = "inline";
+    };
+  </script>
+</body>
+</html>
